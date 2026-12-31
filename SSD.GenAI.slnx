@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SSD.GenAI.DocumentIngestion.Contracts/SSD.GenAI.DocumentIngestion.Contracts.csproj" />
+    <Project Path="src/SSD.GenAI.DocumentIngestion/SSD.GenAI.DocumentIngestion.csproj" />
+    <Project Path="src/SSD.GenAI.SearchIndex/SSD.GenAI.SearchIndex.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SSD.GenAI.DocumentIngestion.Tests/SSD.GenAI.DocumentIngestion.Tests.csproj" />
+  </Folder>
+</Solution>

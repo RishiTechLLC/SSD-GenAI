@@ -1,0 +1,37 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+
+    "// === Azure AI Document Intelligence ===": "Replace with your Document Intelligence endpoint",
+    "DocumentIntelligence:Endpoint": "https://<your-resource-name>.cognitiveservices.azure.com/",
+
+    "// === Azure OpenAI (Embeddings) ===": "Replace with your Azure OpenAI endpoint",
+    "AzureOpenAI:Endpoint": "https://<your-resource-name>.openai.azure.com/",
+    "AzureOpenAI:EmbeddingDeployment": "text-embedding-3-small",
+
+    "// === Azure AI Search ===": "Replace with your Azure AI Search endpoint",
+    "Search:Endpoint": "https://<your-resource-name>.search.windows.net/",
+    "Search:IndexName": "documents",
+    "Search:IndexVersion": "v1",
+
+    "// === Azure AI Content Safety ===": "Replace with your Content Safety endpoint",
+    "ContentSafety:Endpoint": "https://<your-resource-name>.cognitiveservices.azure.com/",
+
+    "// === Azure SignalR Service ===": "Replace with your SignalR connection string",
+    "AzureSignalRConnectionString": "Endpoint=https://<your-resource-name>.service.signalr.net;AccessKey=<access-key>;Version=1.0;",
+
+    "// === Azure Managed Redis ===": "Use localhost for local dev, or Azure Redis connection string",
+    "Redis:ConnectionString": "localhost:6379",
+
+    "// === Durable Functions ===": "Uses same storage as AzureWebJobsStorage",
+    "DurableTask:StorageProvider:ConnectionName": "AzureWebJobsStorage"
+  },
+  "Host": {
+    "LocalHttpPort": 7071,
+    "CORS": "*",
+    "CORSCredentials": false
+  },
+  "ConnectionStrings": {}
+}

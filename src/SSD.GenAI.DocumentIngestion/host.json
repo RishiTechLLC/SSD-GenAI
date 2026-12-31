@@ -1,0 +1,98 @@
+{
+  "version": "2.0",
+  "logging": {
+    "applicationInsights": {
+      "samplingSettings": {
+        "isEnabled": true,
+        "excludedTypes": "Request"
+      },
+      "enableLiveMetricsFilters": true
+    },
+    "logLevel": {
+      "default": "Information",
+      "Host.Results": "Error",
+      "Function": "Information",
+      "Host.Aggregator": "Trace"
+    }
+  },
+  "extensions": {
+    "durableTask": {
+      "storageProvider": {
+        "type": "AzureStorage"
+      },
+      "tracing": {
+        "traceInputsAndOutputs": false,
+        "traceReplayEvents": false
+      },
+      "maxConcurrentActivityFunctions": 10,
+      "maxConcurrentOrchestratorFunctions": 5
+    },
+    "blobs": {
+      "maxDegreeOfParallelism": 4
+    },
+    "http": {
+      "routePrefix": "api",
+      "maxOutstandingRequests": 200,
+      "maxConcurrentRequests": 100,
+      "dynamicThrottlesEnabled": true,
+      "customHeaders": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+      }
+    },
+    "signalR": {
+      "hubName": "documentProcessing"
+    }
+  },
+  "functionTimeout": "00:10:00",
+  "concurrency": {
+    "dynamicConcurrencyEnabled": true,
+    "snapshotPersistenceEnabled": true
+  },
+  "rateLimiting": {
+    "__comment": "T105: Rate limiting per contracts/api-endpoints.md",
+    "enabled": true,
+    "rules": {
+      "default": {
+        "requestsPerMinute": 60,
+        "burstLimit": 10
+      },
+      "admin": {
+        "requestsPerMinute": 30,
+        "burstLimit": 5
+      },
+      "upload": {
+        "requestsPerMinute": 10,
+        "burstLimit": 2
+      }
+    }
+  },
+  "cors": {
+    "__comment": "T105a: CORS configuration per constitution X - must be explicitly configured",
+    "allowedOrigins": [
+      "https://localhost:5173",
+      "https://localhost:7173"
+    ],
+    "allowedMethods": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "allowedHeaders": [
+      "Authorization",
+      "Content-Type",
+      "X-Requested-With",
+      "X-User-Id"
+    ],
+    "exposedHeaders": [
+      "X-Request-Id",
+      "X-Correlation-Id"
+    ],
+    "maxAge": 86400,
+    "allowCredentials": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+
+    "// Azure AI Document Intelligence": "Uses DefaultAzureCredential - no secrets needed",
+    "DocumentIntelligence__Endpoint": "https://<your-doc-intelligence>.cognitiveservices.azure.com/",
+
+    "// Azure OpenAI": "Uses DefaultAzureCredential - no secrets needed",
+    "AzureOpenAI__Endpoint": "https://<your-openai>.openai.azure.com/",
+    "AzureOpenAI__EmbeddingDeployment": "text-embedding-3-small",
+
+    "// Azure AI Content Safety": "Uses DefaultAzureCredential - no secrets needed",
+    "ContentSafety__Endpoint": "https://<your-content-safety>.cognitiveservices.azure.com/",
+
+    "// Azure AI Search": "Uses DefaultAzureCredential - no secrets needed",
+    "AzureSearch__Endpoint": "https://<your-search>.search.windows.net/",
+    "AzureSearch__IndexName": "documents",
+
+    "// Azure SignalR Service": "Uses DefaultAzureCredential - no secrets needed",
+    "AzureSignalRConnectionString": "Endpoint=https://<your-signalr>.service.signalr.net;AuthType=azure.msi;Version=1.0;",
+
+    "// Azure Managed Redis": "Uses DefaultAzureCredential - no secrets needed",
+    "Redis__Endpoint": "<your-redis>.redis.cache.windows.net:6380",
+
+    "// Application Insights": "Connection string for OpenTelemetry",
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "InstrumentationKey=<your-key>;IngestionEndpoint=https://<region>.in.applicationinsights.azure.com/",
+
+    "// Processing Configuration": "",
+    "Processing__MaxFileSizeBytes": "52428800",
+    "Processing__TargetChunkTokens": "500",
+    "Processing__ChunkOverlapTokens": "50",
+    "Processing__MaxRetryCount": "3",
+    "Processing__IndexVersion": "v1"
+  },
+  "Host": {
+    "LocalHttpPort": 7071,
+    "CORS": "*",
+    "CORSCredentials": false
+  }
+}
